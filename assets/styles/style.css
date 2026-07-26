@@ -153,9 +153,9 @@
 
     /* Loader */
     .loader {
-      width: 48px;
-      height: 48px;
-      border: 5px solid #e0e0e0;
+      width: 60px;
+      height: 60px;
+      border: 6px solid #e0e0e0;
       border-top-color: var(--primary);
       border-radius: 50%;
       animation: spin 0.9s linear infinite;

@@ -62,9 +62,12 @@
     }
 
     /* Generate quotes */
-    function generateQuotes() {
+    async function generateQuotes() {
       showLoader();
       quotesGrid.innerHTML = "";
+      
+      // Allow loader to render before heavy work
+    await new Promise(resolve => setTimeout(resolve, 150));
 
       const category = categorySelect.value;
       const limit = parseInt(countInput.value) || 10;
