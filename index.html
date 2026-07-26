@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspirational Quotes</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="assets/styles/style.css">
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+    <div class="app-container">
+    <header>
+      <h1>Quotes of the Day</h1>
+      <p>Generate inspirational quotes, choose how many to see, and download them as a PDF.</p>
+    </header>
+
+    <!-- Daily Quote Banner -->
+    <div id="dailyQuoteBanner" class="daily-banner"></div>
+
+    <!-- Controls -->
+    <section class="controls">
+      <div class="control-group">
+        <label for="categorySelect">Show All Categories</label>
+        <select id="categorySelect">
+          <option value="all">Show All Categories</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="countInput">Number of Quotes</label>
+        <input type="number" id="countInput" min="1" max="30" value="10" />
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-primary" id="generateBtn">🔁 Generate Quotes</button>
+        <button class="btn btn-accent" id="downloadPdfBtn">📄 Download as PDF</button>
+      </div>
+    </section>
+
+    <div id="loader" class="loader hidden"></div>
+
+    <div class="category-title" id="categoryTitle">
+        Inspirational Quotes
+    </div>
+
+
+    <section class="quotes-grid" id="quotesGrid"></section>
+
+    <footer id="siteFooter">
+      <span>© <span id="copyright-year"></span> Tuta. All rights</span>
+      <span>Curated inspiration, one click at a time.</span>
+    </footer>
+  </div>
+
+  <script src="assets/scripts/main.js"></script>
+
+</body>
+</html>
