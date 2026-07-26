@@ -1,0 +1,302 @@
+:root {
+      --primary: #4a90e2;
+      --bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --text-main: #333333;
+      --accent: #ff9f43;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      padding: 1.5rem;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    /* Daily Quote Banner */
+    .daily-banner {
+      background: #fff7e6;
+      border-left: 5px solid var(--accent);
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      transition: opacity 0.8s ease-in-out;
+      opacity: 1;
+    }
+
+    .daily-banner.fade-out {
+      opacity: 0;
+    }
+
+    .daily-label {
+      font-weight: bold;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .daily-text {
+      font-size: 1rem;
+      margin-top: 0.4rem;
+    }
+
+    .daily-author {
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 0.3rem;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
+      margin-top: 0.5rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .control-group label {
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    select,
+    input[type="number"] {
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(74, 144, 226, 0.4);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(255, 159, 67, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    /* Loader */
+    .loader {
+      width: 48px;
+      height: 48px;
+      border: 5px solid #e0e0e0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 1rem auto;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Category title */
+    .category-title {
+        text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.5rem;
+      text-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Quotes grid */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .quote-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 0.9rem 0.9rem 0.8rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-height: 120px;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .quote-card:hover {
+      animation: bounce 0.8s ease infinite;
+    }
+
+    .quote-card::before {
+      content: "“";
+      position: absolute;
+      font-size: 3.5rem;
+      color: rgba(74, 144, 226, 0.15);
+      top: -10px;
+      left: 10px;
+      pointer-events: none;
+    }
+
+    .quote-text {
+      font-size: 0.95rem;
+      line-height: 1.4;
+      margin-left: 1.5rem;
+      margin-right: 0.5rem;
+    }
+
+    .quote-text::before,
+    .quote-text::after {
+      content: '"';
+    }
+
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 0.3rem;
+    }
+
+    .quote-author::before {
+      content: "By - ";
+    }
+
+    .copy-btn {
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: #3a78c0;
+      transform: translateY(-1px);
+    }
+
+    .copy-btn:active {
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 1rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid #e0e0e0;
+      font-size: 0.8rem;
+      color: #777;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    @media (max-width: 768px) {
+      .quotes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
