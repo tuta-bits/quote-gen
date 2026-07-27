@@ -1,9 +1,9 @@
 :root {
       --primary: #4a90e2;
-      --bg: #f5f7fa;
+      --bg: linear-gradient(135deg, #403D88, #8B639B);
       --card-bg: #ffffff;
-      --text-main: #333333;
-      --accent: #ff9f43;
+      --text-main: #1C1B22;
+      --accent: #E68A2E;
       --shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
@@ -23,8 +23,13 @@
     .app-container {
       max-width: 1100px;
       margin: 0 auto;
-      background: #fff;
-      border-radius: 12px;
+      background: rgba(245, 246, 250, 0.82);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
       box-shadow: var(--shadow);
       padding: 1.5rem 1.5rem 1rem;
       display: flex;
@@ -35,11 +40,13 @@
     header h1 {
       font-size: 1.8rem;
       color: var(--primary);
+      text-align: center;
     }
 
     header p {
       font-size: 0.95rem;
       color: #666;
+      text-align: center;
     }
 
     /* Daily Quote Banner */
